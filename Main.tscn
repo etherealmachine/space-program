@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://bxn3qkw8vhp8o"]
+
+[ext_resource type="Script" uid="uid://cvp2sm7jxhx8n" path="res://GameManager.cs" id="1_main"]
+[ext_resource type="Script" uid="uid://c76ohwvhadmix" path="res://Planet.cs" id="2_planet"]
+[ext_resource type="Script" uid="uid://icfpyqhhokya" path="res://Lander.cs" id="3_lander"]
+[ext_resource type="Script" uid="uid://c4b0h1j0po0xq" path="res://CameraController.cs" id="4_camera"]
+[ext_resource type="Script" uid="uid://bcuhy2ncylwn5" path="res://GameUI.cs" id="5_ui"]
+[ext_resource type="Script" path="res://Screenshot.cs" id="6_screenshot"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Planet" type="StaticBody3D" parent="."]
+script = ExtResource("2_planet")
+
+[node name="Lander" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
+script = ExtResource("3_lander")
+ThrustForce = 70.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lander"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lander"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CameraController" type="Node3D" parent="."]
+script = ExtResource("4_camera")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 10)
+shadow_enabled = true
+
+[node name="GameUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_ui")
+
+[node name="Screenshot" type="Node" parent="."]
+script = ExtResource("6_screenshot")
